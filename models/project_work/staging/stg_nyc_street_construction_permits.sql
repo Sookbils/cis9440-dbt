@@ -42,9 +42,9 @@ cleaned AS (
         CAST(permithousenumber AS STRING) AS house_number,
 
         -- Dates
-        SAFE_CAST(permitissuedate AS DATE) AS permit_issue_date,
-        SAFE_CAST(issuedworkstartdate AS DATE) AS work_start_date,
-        SAFE_CAST(issuedworkenddate AS DATE) AS work_end_date,
+        DATE(SAFE_CAST(permitissuedate AS DATETIME)) AS permit_issue_date,
+        DATE(SAFE_CAST(issuedworkstartdate AS DATETIME)) AS work_start_date,
+        DATE(SAFE_CAST(issuedworkenddate AS DATETIME)) AS work_end_date,
 
         -- Other useful permit details
         CAST(permitteename AS STRING) AS permittee_name,
